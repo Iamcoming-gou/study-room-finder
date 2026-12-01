@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>自习室 · 空教室查询</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="app-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+        </svg>
+      </div>
+      <div>
+        <h1>自习室 · 空教室查询</h1>
+        <p>一眼看出「现在哪间教室能自习」</p>
+      </div>
+    </header>
+
+    <!-- 当前状态卡 -->
+    <section class="status-card">
+      <div>
+        <div class="time" id="nowTime">--:--</div>
+        <div class="meta" id="nowMeta">加载中…</div>
+      </div>
+      <div class="count">
+        <b id="freeCount">-</b>
+        <span id="freeLabel">间空闲</span>
+      </div>
+    </section>
+
+    <!-- 实时 / 演示 切换 -->
+    <section class="controls">
+      <div class="seg" id="modeSeg">
+        <button data-mode="live" class="on">实时</button>
+        <button data-mode="demo">演示</button>
+      </div>
+      <div class="demo-row" id="demoRow">
+        <select id="demoWeekday">
+          <option value="1">周一</option><option value="2">周二</option>
+          <option value="3">周三</option><option value="4">周四</option>
+          <option value="5">周五</option><option value="6">周六</option>
+          <option value="7">周日</option>
+        </select>
+        <select id="demoSlot">
+          <option value="1">第1-2节</option><option value="2">第3-4节</option>
+          <option value="3">第5-6节</option><option value="4">第7-8节</option>
+          <option value="5">第9-10节</option>
+        </select>
+      </div>
+      <div class="week-ctl">
+        第 <input type="number" id="weekInput" min="1" max="18" value="1"> 周
+      </div>
+    </section>
+
+    <!-- 视图一：找教室（列表） -->
+    <div class="view show" id="view-list">
+      <section class="filters">
+        <select id="buildingFilter"><option value="">全部楼栋</option></select>
+        <div class="chip" data-f="free">只看空闲</div>
+        <div class="chip" data-f="power">有插座</div>
+        <div class="chip" data-f="ac">有空调</div>
+      </section>
+      <main id="roomList"></main>
+    </div>
+
+    <!-- 视图二：教学楼地图 -->
+    <div class="view" id="view-map">
+      <div class="map-pills" id="mapBuildings"><span class="plabel">楼栋</span></div>
+      <div class="map-pills" id="mapFloors"><span class="plabel">楼层</span></div>
+      <div class="map-card">
+        <h3 id="mapTitle">楼层平面图</h3>
+        <div class="hint">点击任意教室，查看它的状态与今日时间轴</div>
+        <div id="mapCanvas"></div>
+        <div class="legend">
+          <span><i class="lf"></i>空闲可自习</span>
+          <span><i class="lb"></i>上课中</span>
+        </div>
+      </div>
+      <div class="map-detail" id="mapDetail">
+        <div class="map-placeholder">先在图上点一间教室</div>
+      </div>
+    </div>
+
+    <!-- 视图三：我的收藏 -->
+    <div class="view" id="view-fav">
+      <main id="favList"></main>
+    </div>
+
+    <div class="footer">数据为示例 · 在 data.js 中替换为你学校的真实课表</div>
+  </div>
+
+  <!-- 底部 Tab -->
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <button class="tab on" data-view="list">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>
+        </svg>
+        找教室
+      </button>
+      <button class="tab" data-view="map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>
+        </svg>
+        地图
+      </button>
+      <button class="tab" data-view="fav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"/>
+        </svg>
+        收藏
+      </button>
+    </div>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
